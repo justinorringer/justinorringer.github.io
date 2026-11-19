@@ -1,0 +1,57 @@
+# Photo sets shown on /photography/, in order.
+# Each set is a Cloudinary folder containing 1.jpg, 2.jpg, ... in display order.
+# `photos` lists each image's pixel size (width x height) so the page can reserve
+# space before it loads; add or remove entries to change how many photos a set has.
+# The desktop slideshow lays out four photos per set.
+
+- title: Cells
+  folder: cells
+  photos: [2048x1390, 2048x1374, 2048x1377, 2048x1356]
+
+- title: Displays
+  folder: displays
+  photos: [2048x1390, 2048x1372, 2048x1378, 2048x1384]
+
+- title: Aquarian
+  folder: aquarian
+  photos: [2048x1536, 2048x1536, 2048x1536, 1536x2048]
+
+- title: AL
+  folder: al
+  photos: [2048x1388, 2048x1402, 2048x1372, 2048x1371]
+
+- title: Chrome
+  folder: chrome
+  photos: [2048x1449, 2048x1501, 2048x1370, 1198x1484]
+
+- title: Cruise
+  folder: cruise
+  photos: [2048x1361, 2048x1372, 2048x1370, 2048x1378]
+
+- title: Rich
+  folder: rich
+  photos: [2048x1374, 1383x2048, 2048x1379, 2048x1377]
+
+- title: Horizontal
+  folder: horizontal
+  photos: [2048x1405, 2048x1398, 2048x1370, 2048x1383]
+
+- title: Inevitable
+  folder: inevitable
+  photos: [2048x1383, 1331x2048, 2048x1471, 2048x1381]
+
+- title: Paint
+  folder: paint
+  photos: [2048x1373, 2048x1379, 2048x1379, 2048x1344]
+
+- title: People
+  folder: people
+  photos: [2048x1375, 1360x2048, 2048x1389, 2048x1365]
+
+- title: Produce
+  folder: produce
+  photos: [2048x1368, 2048x1381, 2048x1295, 2048x1374]
+
+- title: Tired
+  folder: tired
+  photos: [1349x2048, 2048x1463, 2048x1384, 2048x1390]

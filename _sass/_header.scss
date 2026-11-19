@@ -154,7 +154,22 @@
     border-top: 1px solid var(--line);
 
     &::before {
-      bottom: 0.6rem;
+      bottom: 0.5rem;
     }
+
+    &[aria-current="page"]::before {
+      width: 2rem;
+    }
+  }
+}
+
+// Short screens (landscape phones): let the header scroll away to save height.
+@media (max-height: 500px) {
+  .site-header {
+    position: relative;
+  }
+
+  :root {
+    --header-sticky: 0px;
   }
 }

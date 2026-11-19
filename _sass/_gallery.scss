@@ -1,0 +1,324 @@
+@use "variables" as *;
+
+$slideshow: "#{$fit} and (orientation: landscape)"; // keep in sync with gallery.js
+
+.gallery {
+  position: relative;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: auto;
+    background: #0d0d0d;
+  }
+}
+
+.set-title {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.set-count {
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+}
+
+// ---------- Feed (phones, tablets, portrait, short screens) ----------
+.gallery-slide {
+  padding-bottom: 2.5rem;
+  scroll-margin-top: var(--header-sticky);
+}
+
+.gallery-slide .set-title {
+  position: sticky;
+  top: var(--header-sticky);
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.photo-grid {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  display: none;
+}
+
+@media (min-width: $bp-tablet) {
+  .gallery-slide .set-title {
+    padding-inline: 5%;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-inline: 5%;
+  }
+}
+
+// ---------- Slideshow (big landscape screens): one 2x2 set at a time ----------
+@media #{$slideshow} {
+  .gallery {
+    height: calc(100svh - var(--header-total));
+    overflow: hidden;
+  }
+
+  .gallery-slides {
+    height: 100%;
+  }
+
+  .gallery-slide {
+    display: none;
+    height: 100%;
+    padding: 2rem 4rem 4rem;
+
+    &.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: slide-in 0.4s ease;
+    }
+  }
+
+  .gallery-slide .set-title {
+    position: absolute;
+    top: auto;
+    bottom: 1.25rem;
+    left: 0;
+    right: 0;
+    display: block;
+    padding: 0;
+    text-align: center;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--muted);
+    pointer-events: none;
+
+    .set-count::before {
+      content: '· ';
+    }
+  }
+
+  .photo-grid {
+    width: 100%;
+    height: 100%;
+    max-height: calc(100% - 2rem);
+    padding: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .photo {
+    height: 100%;
+    min-height: 0;
+
+    img {
+      height: 100%;
+      object-fit: contain;
+      background: none;
+    }
+  }
+
+  @media (hover: hover) {
+    .photo img {
+      transition: transform 0.3s ease;
+    }
+
+    .photo:hover img {
+      transform: scale(1.03);
+    }
+  }
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.6);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .prev-btn { left: 0.5rem; }
+  .next-btn { right: 0.5rem; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// ---------- Fullscreen viewer ----------
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+  -webkit-touch-callout: none;
+  user-select: none;
+
+  &::backdrop {
+    background: #000;
+  }
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  padding: max(3rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+  transition: opacity 0.2s ease;
+
+  .loading & {
+    opacity: 0;
+  }
+}
+
+.viewer-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  opacity: 0;
+  pointer-events: none;
+
+  .loading & {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.viewer-caption {
+  position: absolute;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.viewer-close,
+.viewer-prev,
+.viewer-next {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.75);
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.viewer-close {
+  top: max(0.25rem, env(safe-area-inset-top));
+  right: max(0.25rem, env(safe-area-inset-right));
+}
+
+.viewer-prev,
+.viewer-next {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+}
+
+.viewer-prev { left: max(0.25rem, env(safe-area-inset-left)); }
+.viewer-next { right: max(0.25rem, env(safe-area-inset-right)); }
+
+// On phones the photo spans the full width, so arrows sit on top of it: give them a backing.
+@media (hover: none) {
+  .viewer-prev,
+  .viewer-next {
+    width: 40px;
+    height: 40px;
+    font-size: 1.75rem;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+  }
+}
