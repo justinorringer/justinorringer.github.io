@@ -15,7 +15,7 @@
 
 - slug: vampire-castle
   title: Vampire Castle
-  description: A gothic adventure game with atmospheric pixel art and immersive storytelling.
+  description: A gothic side-scrolling adventure with pixel art.
   repo: https://github.com/justinorringer/vampire-castle
   image: vampire-castle.png
   width: 899
@@ -25,7 +25,7 @@
 
 - slug: pal-pad-server
   title: Pal Pad
-  description: Collaborative drawing application with real-time synchronization.
+  description: Real-time collaborative drawing app. Node server, Svelte client.
   repo: https://github.com/justinorringer/pal-pad-server
   image: pal-pad.gif
   width: 546
@@ -45,7 +45,7 @@
 
 - slug: build-a-bot
   title: Build-A-Bot
-  description: Educational robot rogue-like.
+  description: Educational robot roguelike made in Unity.
   repo: https://github.com/justinorringer/Build-A-Bot
   image: build-a-bot.gif
   width: 892
@@ -55,7 +55,7 @@
 
 - slug: sleep-cycles
   title: Sleep Cycles
-  description: Sleep tracking application with alarm features.
+  description: Sleep tracker with an alarm, built in React Native.
   repo: https://github.com/justinorringer/SleepCycles
   image: sleep-cycles.png
   width: 1024
@@ -66,7 +66,7 @@
 
 - slug: doggy-paddle
   title: Doggy Paddle
-  description: Sidescrolling gameboy game avoiding fish through the sea.
+  description: "Game Boy side-scroller: swim the sea, dodge the fish. Built with GBDK."
   repo: https://github.com/justinorringer/DoggyPaddle
   image: doggy-paddle.png
   width: 322
@@ -77,7 +77,7 @@
 
 - slug: battlezone
   title: Battlezone
-  description: Classic arcade game recreation with vector graphics and tank warfare action.
+  description: A take on the classic arcade tank game.
   repo: https://github.com/justinorringer/battlezone
   image: battlezone.png
   width: 515
