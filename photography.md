@@ -1,5 +1,6 @@
 ---
-layout: gallery
+layout: default
+theme: dark
 title: Photography
 permalink: /photography/
 ---
