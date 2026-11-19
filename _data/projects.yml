@@ -1,0 +1,86 @@
+# Project cards on /projects/, in order.
+# image: file in assets/images/ (width/height = its pixel size, to reserve space while loading)
+# fit: contain  -> show the whole image instead of cropping it to the thumbnail
+# pixel: true   -> keep pixel art crisp when it's scaled up
+
+- slug: overflow
+  title: Overflow
+  description: "Variations on Leonard Cohen’s <em>Suzanne</em> created with Csound and the Thuja generator."
+  repo: https://github.com/justinorringer/overflow
+  image: overflow.png
+  width: 445
+  height: 181
+  alt: Csound console output from Overflow
+  tags: [Csound, Computer Music]
+
+- slug: vampire-castle
+  title: Vampire Castle
+  description: A gothic adventure game with atmospheric pixel art and immersive storytelling.
+  repo: https://github.com/justinorringer/vampire-castle
+  image: vampire-castle.png
+  width: 899
+  height: 403
+  alt: Vampire Castle game screenshot
+  tags: [Game Development, Side-scrolling]
+
+- slug: pal-pad-server
+  title: Pal Pad
+  description: Collaborative drawing application with real-time synchronization.
+  repo: https://github.com/justinorringer/pal-pad-server
+  image: pal-pad.gif
+  width: 546
+  height: 241
+  alt: Pal Pad application demo
+  tags: [Web Development, Node, Svelte]
+
+- slug: adminquest
+  title: AdminQuest
+  description: A satirical RPG on the adventures of system administration.
+  repo: https://github.com/adventureboss/adminquest
+  image: adminquest.png
+  width: 1264
+  height: 694
+  alt: AdminQuest game interface
+  tags: [Game Development, RPG, Top down]
+
+- slug: build-a-bot
+  title: Build-A-Bot
+  description: Educational robot rogue-like.
+  repo: https://github.com/justinorringer/Build-A-Bot
+  image: build-a-bot.gif
+  width: 892
+  height: 503
+  alt: Build-A-Bot gameplay demo
+  tags: [Game Development, Unity]
+
+- slug: sleep-cycles
+  title: Sleep Cycles
+  description: Sleep tracking application with alarm features.
+  repo: https://github.com/justinorringer/SleepCycles
+  image: sleep-cycles.png
+  width: 1024
+  height: 1024
+  fit: contain
+  alt: Sleep Cycles app artwork, a panda riding a bicycle
+  tags: [React Native]
+
+- slug: doggy-paddle
+  title: Doggy Paddle
+  description: Sidescrolling gameboy game avoiding fish through the sea.
+  repo: https://github.com/justinorringer/DoggyPaddle
+  image: doggy-paddle.png
+  width: 322
+  height: 231
+  pixel: true
+  alt: Doggy Paddle Game Boy screenshot
+  tags: [Gameboy, GBDK]
+
+- slug: battlezone
+  title: Battlezone
+  description: Classic arcade game recreation with vector graphics and tank warfare action.
+  repo: https://github.com/justinorringer/battlezone
+  image: battlezone.png
+  width: 515
+  height: 514
+  alt: Battlezone game screenshot
+  tags: [Arcade Game, Retro]

@@ -1,122 +1,5 @@
 // TEMPORARY: pre-refresh page styles, removed page by page as each is rebuilt.
 
-/* Projects Page - Fit in Viewport */
-.projects-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  overflow: hidden;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(0.5rem, 1.5vw, 1rem);
-  flex: 1;
-  align-content: start;
-  overflow-y: auto;
-  padding: 0.5rem;
-}
-
-.project-card {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.project-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-}
-
-.project-window {
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.window-header {
-  background: #f0f0f0;
-  padding: 0.35rem 0.75rem;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid #ddd;
-  position: relative;
-}
-
-.window-title {
-  font-family: monospace;
-  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
-  color: #666;
-}
-
-.project-content {
-  padding: 0.5rem;
-}
-
-.project-image img {
-  width: 100%;
-  height: clamp(60px, 10vh, 100px);
-  object-fit: cover;
-  margin-bottom: 0.35rem;
-  border-radius: 3px;
-}
-
-.project-info h3 {
-  margin-bottom: 0.25rem;
-  font-size: clamp(0.8rem, 1.3vw, 1rem);
-}
-
-.project-info p {
-  font-size: clamp(0.7rem, 1.1vw, 0.85rem);
-  line-height: 1.4;
-  margin-bottom: 0.5rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.project-links {
-  margin: 0.5rem 0;
-}
-
-.github-link {
-  display: inline-block;
-  padding: 0.35rem 0.75rem;
-  background: #222;
-  color: white;
-  border-radius: 4px;
-  text-decoration: none;
-  transition: background-color 0.3s ease;
-  font-size: clamp(0.7rem, 1.1vw, 0.85rem);
-}
-
-.github-link:hover {
-  background: #444;
-  border-bottom: none;
-}
-
-.project-tags {
-  display: flex;
-  gap: 0.35rem;
-  flex-wrap: wrap;
-  margin-top: 0.5rem;
-}
-
-.tag {
-  padding: 0.15rem 0.4rem;
-  background: #f0f0f0;
-  font-size: clamp(0.6rem, 1vw, 0.75rem);
-  border-radius: 3px;
-  color: #666;
-}
-
 /* Contact Page - Fit in Viewport */
 .contact-container {
   width: 100%;
@@ -365,10 +248,7 @@
   
   
   
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-  }
+  
   
   
   
@@ -395,10 +275,7 @@
   }
   
   
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
+  
   
   
   

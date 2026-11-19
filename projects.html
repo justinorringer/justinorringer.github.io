@@ -1,0 +1,31 @@
+---
+layout: page
+title: Projects
+permalink: /projects/
+---
+<ul class="projects-grid">
+  {%- for project in site.data.projects %}
+  <li>
+    <a class="project-card" href="{{ project.repo }}" target="_blank" rel="noopener">
+      <div class="window-header">
+        <span class="window-title">{{ project.slug }}</span>
+        <span class="window-link">github <span aria-hidden="true">↗</span></span>
+      </div>
+      <div class="project-image{% if project.fit == 'contain' %} contain{% endif %}{% if project.pixel %} pixel{% endif %}">
+        <img src="{{ '/assets/images/' | append: project.image | relative_url }}"
+             width="{{ project.width }}" height="{{ project.height }}"
+             alt="{{ project.alt }}" loading="lazy" decoding="async">
+      </div>
+      <div class="project-info">
+        <h2>{{ project.title }}</h2>
+        <p>{{ project.description }}</p>
+        <ul class="project-tags">
+          {%- for tag in project.tags %}
+          <li>{{ tag }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

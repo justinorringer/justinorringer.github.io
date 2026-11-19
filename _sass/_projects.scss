@@ -1,0 +1,154 @@
+@use "variables" as *;
+
+.projects-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-3px);
+      border-color: #bbb;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    &:hover .window-link {
+      color: var(--fg);
+    }
+  }
+}
+
+.window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.window-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-link {
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.project-image {
+  aspect-ratio: 16 / 10;
+  margin: 0.6rem 0.6rem 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #1a1a1a;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &.contain {
+    background: #fff;
+
+    img { object-fit: contain; }
+  }
+
+  &.pixel img {
+    image-rendering: pixelated;
+  }
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.75rem 0.75rem 0.85rem;
+
+  h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #444;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.project-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+
+  li {
+    padding: 0.15rem 0.45rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: #f0f0f0;
+    border-radius: 3px;
+  }
+}
+
+// Phones: compact rows (thumbnail beside text) so the list isn't one card per screen.
+@media (max-width: $bp-tablet - 1px) {
+  .projects-grid {
+    gap: 0.75rem;
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    grid-template-areas:
+      "head head"
+      "image info";
+  }
+
+  .window-header {
+    grid-area: head;
+  }
+
+  .project-image {
+    grid-area: image;
+    aspect-ratio: 1;
+    margin: 0.75rem 0 0.75rem 0.75rem;
+  }
+
+  .project-info {
+    grid-area: info;
+    padding: 0.65rem 0.75rem 0.75rem;
+
+    h2 {
+      font-size: 1.05rem;
+    }
+
+    p {
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+}
