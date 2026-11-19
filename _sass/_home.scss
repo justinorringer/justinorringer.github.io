@@ -1,0 +1,98 @@
+@use "variables" as *;
+
+// Phone/tablet: photo on top, text below, normal scrolling.
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 1.25rem 2.5rem;
+}
+
+.home-photo {
+  display: block;
+  border: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  @media (hover: hover) {
+    img { transition: opacity 0.3s ease; }
+    &:hover img { opacity: 0.88; }
+  }
+}
+
+.home-text h1 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.home-role {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.home-about p {
+  color: #444;
+  max-width: 60ch;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    font-size: 1.05rem;
+    border-bottom: 0;
+
+    span { transition: transform 0.2s ease; }
+  }
+
+  @media (hover: hover) {
+    a:hover span { transform: translateX(4px); }
+  }
+}
+
+// Tablet: a bit more air
+@media (min-width: $bp-tablet) {
+  .home {
+    gap: 2rem;
+    padding-block: 2rem 3rem;
+  }
+}
+
+// Desktop: photo and text side by side. Under the fit gate the composition is
+// sized to exactly one screen; otherwise it can grow and the page scrolls.
+@media (min-width: $bp-desktop) {
+  .home {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+@media #{$fit} {
+  .home {
+    min-height: calc(100svh - var(--header-total));
+    padding-block: 2rem;
+  }
+
+  .home-photo img {
+    max-height: calc(100svh - var(--header-total) - 4rem);
+    object-fit: contain;
+    object-position: left center;
+  }
+}
