@@ -1,46 +1,29 @@
 # justinorringer.com
 
-Personal website built with Jekyll and hosted on GitHub Pages.
+Personal website built with Jekyll 4 and deployed to GitHub Pages via GitHub Actions.
 
-## Development Setup
+## Content
 
-### Environment Variables
+- `_data/photography.yml`: photo sets. Each set is a Cloudinary folder holding `1.jpg`–`4.jpg`. Mark portrait shots under `portrait:`.
+- `_data/projects.yml`: project cards (image, description, repo link, tags).
+- `contact.md`: contact page; the form posts to Formspree.
 
-This site uses Cloudinary for image hosting. The Cloudinary cloud name is configured in `_config.yml`. 
+## Local development
 
-For local development, you can override the cloud name by setting:
+With Ruby installed:
+
 ```bash
-export CLOUDINARY_CLOUD_NAME=your_cloud_name
+bundle install
+bundle exec jekyll serve      # http://localhost:4000
 ```
 
-Or create a `.env` file (optional):
+Without Ruby, use a container:
+
 ```bash
-cp .env.example .env
-# Edit .env with your cloud name if different from default
+podman run --rm -it -v "$PWD":/srv:Z -w /srv -p 4000:4000 docker.io/library/ruby:3.3 \
+  sh -c 'bundle install && bundle exec jekyll serve --host 0.0.0.0'
 ```
 
-### Local Development
+## Deployment
 
-Build the site:
-```bash
-bundle exec jekyll build
-```
-
-Serve the site locally:
-```bash
-bundle exec jekyll serve
-```
-
-The site will be available at `http://localhost:4000` with live reload enabled.
-
-### Deployment
-
-The site automatically deploys to GitHub Pages when changes are pushed to the `main` branch. No additional secrets are required as the Cloudinary configuration is set in the `_config.yml` file.
-
-## Features
-
-- Photography gallery with Cloudinary integration
-- Project showcase
-- Contact form with Formspree
-- Responsive design inspired by Daido Moriyama's aesthetic
-- Full-screen swipeable gallery with lazy loading
+Pushing to `main` triggers `.github/workflows/jekyll.yml`, which builds with the committed `Gemfile.lock` and deploys to Pages.
