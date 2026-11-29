@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30.5" fill="#000" stroke="#999" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="18" fill="#555"/>
+  <path d="M39.73 34.07L34.07 39.73L26.34 37.66L24.27 29.93L29.93 24.27L37.66 26.34Z" fill="#000"/>
+  <path d="M34.07 39.73L25.15 48.65M26.34 37.66L14.16 34.39M24.27 29.93L21.01 17.75M29.93 24.27L38.85 15.35M37.66 26.34L49.84 29.61M39.73 34.07L42.99 46.25" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="36.50" cy="27.05" r="2" fill="#fff" opacity=".3"/>
+  <circle cx="27.50" cy="36.95" r="3.2" fill="#fff" opacity=".25"/>
+  <circle cx="24.00" cy="40.80" r="1.6" fill="#fff" opacity=".45"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="6"/>
+  <circle cx="42" cy="21" r="9" fill="url(#glow)"/>
+  <path d="M31 21H53M42 10V32" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".9"/>
+  <path d="M37 16L47 26M37 26L47 16" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".7"/>
+  <circle cx="42" cy="21" r="2" fill="#fff"/>
+</svg>

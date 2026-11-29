@@ -1,23 +1,43 @@
 ---
 layout: default
 ---
-{% assign photo = site.cloudinary.base_url | append: "/c_limit,w_WIDTH,q_auto,f_auto/people/1.jpg" %}
+{%- assign first = site.data.home | first %}
 <div class="home wrapper">
-  <a class="home-photo" href="{{ '/photography/' | relative_url }}" aria-label="Photography">
-    <img src="{{ photo | replace: 'WIDTH', '1200' }}"
-         srcset="{{ photo | replace: 'WIDTH', '800' }} 800w, {{ photo | replace: 'WIDTH', '1200' }} 1200w, {{ photo | replace: 'WIDTH', '1800' }} 1800w"
-         sizes="(min-width: 900px) 50vw, 100vw"
-         width="2048" height="1375"
-         alt="A brindle dog standing in a shallow creek, black and white film photograph"
-         fetchpriority="high">
-  </a>
+  <div class="home-carousel" style="--ratio: {{ first.width | times: 1.0 | divided_by: first.height | round: 4 }}" role="region" aria-roledescription="carousel" aria-label="Featured">
+    <div class="home-slides">
+      {%- for slide in site.data.home %}
+      <a class="home-slide{% if slide.fit == 'contain' %} contain{% endif %}" href="{{ slide.link | relative_url }}"
+         aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}: {{ slide.label }}"
+         {% if slide.background %}style="background: {{ slide.background }}"{% endif %}>
+        {%- if slide.cloudinary %}
+        {%- assign src = site.cloudinary.base_url | append: "/c_limit,w_WIDTH,q_auto,f_auto/" | append: slide.cloudinary %}
+        <img src="{{ src | replace: 'WIDTH', '1200' }}"
+             srcset="{{ src | replace: 'WIDTH', '800' }} 800w, {{ src | replace: 'WIDTH', '1200' }} 1200w, {{ src | replace: 'WIDTH', '1800' }} 1800w"
+             sizes="(min-width: 900px) 60vw, 100vw"
+        {%- else %}
+        <img src="{{ '/assets/images/' | append: slide.image | relative_url }}"
+        {%- endif %}
+             width="{{ slide.width }}" height="{{ slide.height }}"
+             alt="{{ slide.alt }}"
+             {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %} decoding="async">
+      </a>
+      {%- endfor %}
+    </div>
+    {%- if site.data.home.size > 1 %}
+    <div class="home-dots" hidden>
+      {%- for slide in site.data.home %}
+      <button type="button" aria-label="Show slide {{ forloop.index }}: {{ slide.label }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
 
   <div class="home-text">
     <h1>{{ site.title }}</h1>
     <p class="home-role">{{ site.description }}</p>
 
     <div class="home-about">
-      <p>I shoot film and print in the darkroom. I'm a software developer at Red Hat, and the rest of the time I'm working on arcade games, making games, or playing trombone and keyboard. Movies shape how I frame a photograph.</p>
+      <p>I'm a software developer who'd be nothing without my hobbies. I shoot film and print in the darkroom. The rest of the time I'm fixing up arcade games, watching movies, or playing trombone, sax, and keyboard.</p>
     </div>
 
     <nav class="home-links" aria-label="Sections">
@@ -27,3 +47,5 @@ layout: default
     </nav>
   </div>
 </div>
+
+<script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>

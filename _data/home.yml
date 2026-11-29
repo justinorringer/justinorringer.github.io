@@ -1,0 +1,22 @@
+# Slides in the home page carousel, in order. The first one loads eagerly.
+# Image source: either `cloudinary: folder/file.jpg` (responsive sizes are generated)
+#               or `image: file.png` from assets/images/.
+# width/height = the image's pixel size.
+# fit: contain     -> show the whole image letterboxed on `background` instead of cropping
+# link: where clicking the slide goes.
+
+- cloudinary: people/1.jpg
+  width: 2048
+  height: 1375
+  alt: A brindle dog standing in a shallow creek, black and white film photograph
+  link: /photography/
+  label: Photography
+
+- image: overflow.png
+  width: 445
+  height: 181
+  fit: contain
+  background: "#272822"
+  alt: Csound console output from Overflow, a computer music project
+  link: /projects/
+  label: Projects

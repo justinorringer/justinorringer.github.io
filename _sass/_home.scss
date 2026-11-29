@@ -1,26 +1,93 @@
 @use "variables" as *;
 
-// Phone/tablet: photo on top, text below, normal scrolling.
+// Phone/tablet: photo on top, text below, centred in the screen when it's
+// shorter than it; taller content just scrolls as normal.
 .home {
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1.5rem;
   padding-block: 1.25rem 2.5rem;
 }
 
-.home-photo {
-  display: block;
+// Featured carousel: a horizontal scroll-snap strip, so touch swiping works
+// natively; home.js adds the dots and auto-advance on top.
+.home-carousel {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-slides {
+  display: flex;
+  aspect-ratio: var(--ratio, 1.5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 2px;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.home-slide {
+  flex: 0 0 100%;
+  display: flex;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   border: 0;
+  overflow: hidden;
 
   img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Small screenshots: shown whole, centred on their own background colour,
+  // and never blown up so far that the text goes soft.
+  &.contain img {
+    width: min(88%, 534px); // at most ~1.2x the screenshot's real size
     height: auto;
-    border-radius: 2px;
+    max-height: 88%;
+    margin: auto;
+    object-fit: contain;
   }
 
   @media (hover: hover) {
     img { transition: opacity 0.3s ease; }
     &:hover img { opacity: 0.88; }
+  }
+}
+
+.home-dots {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  margin-left: -10px; // line the first dot up with the photo's edge
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--fg);
+      opacity: 0.25;
+      transition: opacity 0.2s ease;
+    }
+
+    &[aria-current="true"]::before { opacity: 0.8; }
+    &:hover::before { opacity: 0.55; }
   }
 }
 
@@ -90,9 +157,8 @@
     padding-block: 2rem;
   }
 
-  .home-photo img {
-    max-height: calc(100svh - var(--header-total) - 4rem);
-    object-fit: contain;
-    object-position: left center;
+  // Shrink the frame (keeping its shape) so photo + dots fit the screen.
+  .home-carousel {
+    width: min(100%, calc((100svh - var(--header-total) - 4rem - 2.25rem) * var(--ratio, 1.5)));
   }
 }
