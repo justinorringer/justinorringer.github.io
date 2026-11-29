@@ -1,0 +1,5 @@
+// Breakpoints. "fit" = big enough in BOTH directions for single-screen compositions;
+// anything smaller gets the same content as a normal scrolling page.
+$bp-tablet: 600px;
+$bp-desktop: 900px;
+$fit: "(min-width: 900px) and (min-height: 640px)";

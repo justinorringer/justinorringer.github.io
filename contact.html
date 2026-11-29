@@ -34,14 +34,14 @@ permalink: /contact/
           
           <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener" class="social-link linkedin">
             <span>LinkedIn</span>
-            <small>Professional Network</small>
+            <small>@{{ site.linkedin_username }}</small>
           </a>
           
           <a href="https://instagram.com/{{ site.instagram_username }}" target="_blank" rel="noopener" class="social-link instagram">
             <span>Instagram</span>
             <small>@{{ site.instagram_username }}</small>
           </a>
-          <a href="#" class="protected-email social-link instagram" data-email="{{ site.email | encode_email }}">
+          <a href="#" class="protected-email social-link" data-email="{{ site.email | encode_email }}">
             <span>Email</span>
           </a>
         </div>
@@ -58,17 +58,17 @@ permalink: /contact/
       <form id="contact-form" action="https://formspree.io/f/xjknelyq" method="POST" class="contact-form">
         <div class="form-group">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" required>
+          <input type="text" id="name" name="name" autocomplete="name" required>
         </div>
         
         <div class="form-group">
           <label for="email">Email</label>
-          <input type="email" id="email" name="_replyto" required>
+          <input type="email" id="email" name="_replyto" autocomplete="email" inputmode="email" required>
         </div>
         
         <div class="form-group">
           <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" required>
+          <input type="text" id="subject" name="subject" autocomplete="off" required>
         </div>
         
         <div class="form-group">
@@ -86,7 +86,7 @@ permalink: /contact/
       </form>
       
       <div class="form-note">
-        <p><small>This form uses Formspree to handle submissions. Your email will be sent directly to me.</span>.</small></p>
+        <p><small>This form uses Formspree to handle submissions. Your email will be sent directly to me.</small></p>
       </div>
     </div>
   </div>
@@ -106,12 +106,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const encodedEmail = el.dataset.email;
         const decodedEmail = decodeEmail(encodedEmail);
         el.href = 'mailto:' + decodedEmail;
-    });
-    
-    // Handle inline email text
-    document.querySelectorAll('.protected-email-text').forEach(function(el) {
-        const encodedEmail = el.dataset.email;
-        el.textContent = decodeEmail(encodedEmail);
     });
     
     const form = document.getElementById('contact-form');
@@ -165,8 +159,6 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .catch(error => {
             // Error
-            const emailLink = document.querySelector('.protected-email');
-            const email = emailLink ? emailLink.textContent : 'me directly';
             status.innerHTML = `
                 <div class="status-error">
                     <h3>Oops! Something went wrong.</h3>

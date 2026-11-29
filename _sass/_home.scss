@@ -1,0 +1,164 @@
+@use "variables" as *;
+
+// Phone/tablet: photo on top, text below, centred in the screen when it's
+// shorter than it; taller content just scrolls as normal.
+.home {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-block: 1.25rem 2.5rem;
+}
+
+// Featured carousel: a horizontal scroll-snap strip, so touch swiping works
+// natively; home.js adds the dots and auto-advance on top.
+.home-carousel {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-slides {
+  display: flex;
+  aspect-ratio: var(--ratio, 1.5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 2px;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.home-slide {
+  flex: 0 0 100%;
+  display: flex;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border: 0;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Small screenshots: shown whole, centred on their own background colour,
+  // and never blown up so far that the text goes soft.
+  &.contain img {
+    width: min(88%, 534px); // at most ~1.2x the screenshot's real size
+    height: auto;
+    max-height: 88%;
+    margin: auto;
+    object-fit: contain;
+  }
+
+  @media (hover: hover) {
+    img { transition: opacity 0.3s ease; }
+    &:hover img { opacity: 0.88; }
+  }
+}
+
+.home-dots {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  margin-left: -10px; // line the first dot up with the photo's edge
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--fg);
+      opacity: 0.25;
+      transition: opacity 0.2s ease;
+    }
+
+    &[aria-current="true"]::before { opacity: 0.8; }
+    &:hover::before { opacity: 0.55; }
+  }
+}
+
+.home-text h1 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.home-role {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.home-about p {
+  color: #444;
+  max-width: 60ch;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    font-size: 1.05rem;
+    border-bottom: 0;
+
+    span { transition: transform 0.2s ease; }
+  }
+
+  @media (hover: hover) {
+    a:hover span { transform: translateX(4px); }
+  }
+}
+
+// Tablet: a bit more air
+@media (min-width: $bp-tablet) {
+  .home {
+    gap: 2rem;
+    padding-block: 2rem 3rem;
+  }
+}
+
+// Desktop: photo and text side by side. Under the fit gate the composition is
+// sized to exactly one screen; otherwise it can grow and the page scrolls.
+@media (min-width: $bp-desktop) {
+  .home {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+@media #{$fit} {
+  .home {
+    min-height: calc(100svh - var(--header-total));
+    padding-block: 2rem;
+  }
+
+  // Shrink the frame (keeping its shape) so photo + dots fit the screen.
+  .home-carousel {
+    width: min(100%, calc((100svh - var(--header-total) - 4rem - 2.25rem) * var(--ratio, 1.5)));
+  }
+}

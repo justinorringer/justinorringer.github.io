@@ -1,0 +1,173 @@
+@use "variables" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: calc(var(--header-h) - 1px); // + 1px border = --header-h
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-title {
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-bottom: none;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-bottom: none;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+  }
+}
+
+.page-link {
+  letter-spacing: 0.02em;
+  position: relative;
+  border-bottom: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.3s ease;
+  }
+
+  &[aria-current="page"]::before {
+    width: 100%;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-bottom: none;
+    }
+
+    &:hover::before {
+      width: 100%;
+    }
+  }
+}
+
+// Desktop: inline links
+.menu {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+// Phone/tablet: hamburger + dropdown panel anchored under the sticky header
+@media (max-width: $bp-desktop - 1px) {
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 10px;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+
+    span {
+      display: block;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    &[aria-expanded="true"] {
+      span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; }
+      span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    }
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .menu-toggle[aria-expanded="true"] + .menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+  }
+
+  .menu .page-link {
+    display: block;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    border-top: 1px solid var(--line);
+
+    &::before {
+      bottom: 0.5rem;
+    }
+
+    &[aria-current="page"]::before {
+      width: 2rem;
+    }
+  }
+}
+
+// Short screens (landscape phones): let the header scroll away to save height.
+@media (max-height: 500px) {
+  .site-header {
+    position: relative;
+  }
+
+  :root {
+    --header-sticky: 0px;
+  }
+}

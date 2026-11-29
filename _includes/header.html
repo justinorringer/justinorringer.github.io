@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="wrapper header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+
+    <nav class="site-nav" aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu" id="site-menu">
+        <a class="page-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+        <a class="page-link" href="{{ '/photography/' | relative_url }}"{% if page.url == '/photography/' %} aria-current="page"{% endif %}>Photography</a>
+        <a class="page-link" href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+        <a class="page-link" href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
