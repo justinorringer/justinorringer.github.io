@@ -12,7 +12,6 @@ permalink: /photography/
     {%- assign total = forloop.length | prepend: '0' | slice: -2, 2 %}
     {%- assign first_set = forloop.first %}
     <section class="gallery-slide{% if forloop.first %} active{% endif %}" id="{{ set.folder }}" data-title="{{ set.title }}" aria-label="{{ set.title }}">
-      <h2 class="set-title"><span>{{ set.title }}</span> <span class="set-count">{{ set_number }} / {{ total }}</span></h2>
       <div class="photo-grid">
         {%- for size in set.photos %}
         {%- assign dims = size | split: 'x' %}
@@ -28,6 +27,7 @@ permalink: /photography/
         </button>
         {%- endfor %}
       </div>
+      <p class="set-count">{{ set_number }} / {{ total }}</p>
     </section>
     {%- endfor %}
   </div>

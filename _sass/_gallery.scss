@@ -24,36 +24,21 @@ $slideshow: "#{$fit} and (orientation: landscape)"; // keep in sync with gallery
   }
 }
 
-.set-title {
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
+// "03 / 13" under each set, centred.
 .set-count {
+  margin: 0;
+  padding-top: 0.75rem;
+  text-align: center;
   font-family: var(--mono);
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 // ---------- Feed (phones, tablets, portrait, short screens) ----------
 .gallery-slide {
   padding-bottom: 2.5rem;
   scroll-margin-top: var(--header-sticky);
-}
-
-.gallery-slide .set-title {
-  position: sticky;
-  top: var(--header-sticky);
-  z-index: 5;
-  display: flex;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  background: rgba(0, 0, 0, 0.85);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #fff;
 }
 
 .photo-grid {
@@ -66,10 +51,6 @@ $slideshow: "#{$fit} and (orientation: landscape)"; // keep in sync with gallery
 }
 
 @media (min-width: $bp-tablet) {
-  .gallery-slide .set-title {
-    padding-inline: 5%;
-  }
-
   .photo-grid {
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -101,24 +82,13 @@ $slideshow: "#{$fit} and (orientation: landscape)"; // keep in sync with gallery
     }
   }
 
-  .gallery-slide .set-title {
+  .set-count {
     position: absolute;
-    top: auto;
     bottom: 1.25rem;
     left: 0;
     right: 0;
-    display: block;
     padding: 0;
-    text-align: center;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    color: var(--muted);
     pointer-events: none;
-
-    .set-count::before {
-      content: '· ';
-    }
   }
 
   .photo-grid {
